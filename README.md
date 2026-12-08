@@ -7,6 +7,9 @@
 [![Code licence](https://img.shields.io/badge/code-PolyForm--Noncommercial--1.0.0-blue)](LICENSE)
 [![Data licence](https://img.shields.io/badge/data-CC_BY--NC_4.0-blue)](LICENSES/CC-BY-NC-4.0.txt)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24038799.svg)](https://doi.org/10.5281/zenodo.24038799)
+[![crates.io](https://img.shields.io/crates/v/biological-rhythms-dataset)](https://crates.io/crates/biological-rhythms-dataset)
+[![PyPI](https://img.shields.io/pypi/v/biological-rhythms-dataset)](https://pypi.org/project/biological-rhythms-dataset/)
+[![npm](https://img.shields.io/npm/v/@chethandvg/biological-rhythms-dataset)](https://www.npmjs.com/package/@chethandvg/biological-rhythms-dataset)
 
 Part of **[Frequencies of Life](https://chethandvg.github.io/frequencies-of-life/)**, open code for the rhythms of life in which every claim says how it is known: proved, verified, tested, referenced or assumed.
 
@@ -20,7 +23,7 @@ Every record is one measurement in one species. It gives the value or range with
 - **Files:** [`data/rhythms.yaml`](data/rhythms.yaml) (the hand-edited source) and [`data/sources.yaml`](data/sources.yaml) (the references), from which [`data/rhythms.json`](data/rhythms.json) and [`data/rhythms.csv`](data/rhythms.csv) are generated. JSON Schemas are in [`schema/`](schema). The CSV is UTF-8 without a byte-order mark: pandas and R read it as it is, but Excel shows characters such as µ and ζ correctly only if you import it with Data > From Text/CSV.
 - **Sources:** 20 references (19 articles published from 1988 to 2026, and one author correction). Each DOI was checked against Crossref and each PMID against PubMed, and CI checks them again every week.
 - **Licence:** data CC BY-NC 4.0; code PolyForm Noncommercial 1.0.0.
-- **Version:** 0.1.0. Cite it with [CITATION.cff](CITATION.cff).
+- **Version:** 0.1.2. Cite it with [CITATION.cff](CITATION.cff).
 
 ## Measurements
 
@@ -179,7 +182,7 @@ Levels: **P** machine-checked proof (Lean 4) · **V** verified numerics · **T**
 
 ```toml
 [dependencies]
-biological-rhythms-dataset = { git = "https://github.com/chethandvg/biological-rhythms-dataset", tag = "v0.1.0" }
+biological-rhythms-dataset = "0.1.2"
 ```
 
 ```rust
@@ -193,10 +196,10 @@ let bpm = heart_rate_at(8.0)?; // 160.0, halfway between the 7- and 8-week media
 let cells = cell_count_at(48.0)?; // 4: after t4 (40.4 h), before t5 (51.04 h)
 ```
 
-**Python** (builds the Rust core with maturin)
+**Python** (wheels for the usual Linux, macOS and Windows platforms, listed in [bindings/python](bindings/python))
 
 ```bash
-pip install "git+https://github.com/chethandvg/biological-rhythms-dataset@v0.1.0#subdirectory=bindings/python"
+pip install biological-rhythms-dataset
 ```
 
 ```python
@@ -210,10 +213,14 @@ bio.cell_count_at(48.0)  # 4
 len(bio.rhythms())  # 40
 ```
 
-**JavaScript / WebAssembly** (see [bindings/wasm](bindings/wasm))
+**JavaScript / WebAssembly** (the Node build is shown; browsers use the `/web` build; more in [bindings/wasm](bindings/wasm))
+
+```bash
+npm install @chethandvg/biological-rhythms-dataset
+```
 
 ```js
-const bio = require("./pkg/node/biological_rhythms_dataset_wasm.js");
+const bio = require("@chethandvg/biological-rhythms-dataset");
 
 bio.get("bio:MOUSE-CA-SPIKE-INTERVAL").value; // 3.4 (minutes)
 bio.frequency_hz("bio:HUMAN-CA-SPIKE-INTERVAL"); // Float64Array [0.000476..., 0.001666...]

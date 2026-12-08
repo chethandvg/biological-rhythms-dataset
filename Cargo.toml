@@ -1,6 +1,6 @@
 [package]
 name = "biological-rhythms-dataset"
-version = "0.1.1"
+version = "0.1.2"
 edition = "2024"
 rust-version = "1.85"
 description = "Measured frequencies and timings of early life, from sperm tail beat to embryonic heart rate, each value with its species, method and DOI."
@@ -14,7 +14,7 @@ categories = ["science"]
 include = ["/src", "/data/rhythms.json", "/README.md", "/LICENSE", "/LICENSES", "/NOTICE", "/CHANGELOG.md"]
 
 [dependencies]
-rhythm-units = { git = "https://github.com/chethandvg/rhythm-units", tag = "v0.1.0" }
+rhythm-units = "0.1.1"
 serde = { version = "1.0.228", features = ["derive"] }
 # float_roundtrip parses every number in data/rhythms.json exactly.
 serde_json = { version = "1.0.154", features = ["float_roundtrip"] }

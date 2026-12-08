@@ -4,6 +4,16 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-08
+
+### Changed
+
+- First release on the package registries: `biological-rhythms-dataset` on [crates.io](https://crates.io/crates/biological-rhythms-dataset) and [PyPI](https://pypi.org/project/biological-rhythms-dataset/), and `@chethandvg/biological-rhythms-dataset` on [npm](https://www.npmjs.com/package/@chethandvg/biological-rhythms-dataset). No function and no record has changed since 0.1.1; `data/rhythms.json` names the new version in its `version` field.
+- The Python package comes as wheels for Linux (x86-64 and arm64), macOS (Intel and Apple silicon) and Windows (x86-64), and as a source package. The wheels and the npm package now carry the LICENSE and NOTICE files and the text of the data licence, CC BY-NC 4.0.
+- The npm package has two builds, each with TypeScript declarations: one for Node, ready as soon as it is loaded, and one for browsers under `/web`.
+- The crates this one builds on (rhythm-units) now come from crates.io instead of GitHub tags, as version ranges: a build takes the newest 0.1 release of each.
+- A release now runs the repository's whole ci and builds every package before it uploads anything: the crate is built from its packaged form, each wheel and the source package are installed alone and the Python tests run against them, and the npm package is installed alone and loaded. ci does the same on every push, with one wheel.
+
 ## [0.1.1] - 2026-11-07
 
 ### Fixed
